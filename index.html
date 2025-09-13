@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عاشقتم ستایش :)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            font-family: 'Vazirmatn', sans-serif;
+        }
+        
+        .tv-girl-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+        }
+        
+        .dark-theme {
+            background: linear-gradient(135deg, #2d1b69 0%, #11998e 50%, #38ef7d 100%);
+        }
+        
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .heart-beat {
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .glass-effect {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .music-player {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+        
+        .icon {
+            width: 20px;
+            height: 20px;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        
+        .icon-large {
+            width: 32px;
+            height: 32px;
+        }
+        
+        .animate-spin {
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="tv-girl-bg min-h-screen transition-all duration-500" id="body">
+    <!-- Theme Toggle -->
+    <button onclick="toggleTheme()" class="fixed top-4 left-4 z-50 glass-effect text-white p-3 rounded-full hover:bg-white hover:bg-opacity-20 transition-all">
+        <svg id="theme-icon" class="icon-large" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+    </button>
+
+    <!-- Music Player -->
+    <div class="music-player">
+        <button onclick="toggleMusic()" class="glass-effect text-white p-4 rounded-full hover:bg-white hover:bg-opacity-20 transition-all heart-beat">
+            <svg id="music-icon" class="icon-large" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+            </svg>
+        </button>
+        <audio id="background-music" loop>
+            <source src="https://dl.musicdel.ir/tag/music/1402/04/18/Arctic%20Monkeys%20-%20505%20(128).mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <!-- Login Page -->
+    <div id="login-page" class="min-h-screen flex items-center justify-center p-4">
+        <div class="glass-effect rounded-3xl p-8 w-full max-w-md text-center fade-in">
+            <div class="floating mb-6">
+                <h1 class="text-4xl font-bold text-white mb-2">ستایش عزیزم</h1>
+                <p class="text-pink-200">عاشقتم :)</p>
+            </div>
+            
+            <div class="space-y-4">
+                <div>
+                    <input type="text" id="username" placeholder="اسم قشنگت :)" 
+                           class="w-full p-4 rounded-2xl bg-white bg-opacity-20 text-white placeholder-pink-200 border border-white border-opacity-30 focus:outline-none focus:ring-2 focus:ring-pink-300">
+                </div>
+                <div>
+                    <input type="password" id="password" placeholder="عددی که عاشقتم :"
+                           class="w-full p-4 rounded-2xl bg-white bg-opacity-20 text-white placeholder-pink-200 border border-white border-opacity-30 focus:outline-none focus:ring-2 focus:ring-pink-300">
+                </div>
+                <button onclick="login()" class="w-full bg-pink-500 hover:bg-pink-600 text-white font-bold py-4 px-6 rounded-2xl transition-all transform hover:scale-105">
+                    <svg class="icon inline-block ml-2" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                    ورود به قلب من
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Welcome Modal -->
+    <div id="welcome-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="glass-effect rounded-3xl p-8 max-w-md mx-4 text-center">
+            <h2 class="text-3xl font-bold text-white mb-4">ببخشید بابت همه چیز</h2>
+            <p class="text-pink-200 mb-6">ستایش جونم، می‌دونم اشتباه کردم...</p>
+            <button onclick="showForgiveness()" class="bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-8 rounded-2xl transition-all">
+                <svg class="icon inline-block ml-2" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                </svg>
+                بخشیدم
+            </button>
+        </div>
+    </div>
+
+    <!-- Forgiveness Modal -->
+    <div id="forgiveness-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="glass-effect rounded-3xl p-8 max-w-md mx-4 text-center">
+            <h2 class="text-2xl font-bold text-white mb-4">ستایش جدی بخشیدی؟ :(</h2>
+            <div class="space-y-4">
+                <button onclick="realForgiveness()" class="w-full bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-6 rounded-2xl">
+                    <svg class="icon inline-block ml-2" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                    </svg>
+                    آره بخشیدم
+                </button>
+                <button onclick="closeForgiveness()" class="w-full bg-red-500 hover:bg-red-600 text-white font-bold py-3 px-6 rounded-2xl">
+                    <svg class="icon inline-block ml-2" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+                    </svg>
+                    نه هنوز ناراحتم
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Final Forgiveness Modal -->
+    <div id="final-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="glass-effect rounded-3xl p-8 max-w-lg mx-4 text-center">
+            <h2 class="text-2xl font-bold text-white mb-4">بیا به خودم بگو</h2>
+            <p class="text-pink-200 mb-6">جون من بدون کنسل هر چی ناراحتی و دلگیری بگو عاشقتممممممم</p>
+            <textarea id="feelings" placeholder="دلت چی میخواد بگی؟" 
+                      class="w-full p-4 rounded-2xl bg-white bg-opacity-20 text-white placeholder-pink-200 border border-white border-opacity-30 focus:outline-none focus:ring-2 focus:ring-pink-300 h-32 resize-none"></textarea>
+            <button onclick="submitFeelings()" class="mt-4 w-full bg-pink-500 hover:bg-pink-600 text-white font-bold py-3 px-6 rounded-2xl">
+                <svg class="icon inline-block ml-2" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+                </svg>
+                گفتم که
+            </button>
+        </div>
+    </div>
+
+    <!-- Admin Panel -->
+    <div id="admin-panel" class="hidden min-h-screen p-4">
+        <div class="glass-effect rounded-3xl p-8 mx-4">
+            <div class="flex justify-between items-center mb-8">
+                <h1 class="text-3xl font-bold text-white">پنل مدیریت علی</h1>
+                <button onclick="adminLogout()" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-xl transition-all">
+                    <svg class="icon inline-block ml-1" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.59L17 17l5-5z"/>
+                    </svg>
+                    خروج
+                </button>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+                <div class="glass-effect rounded-2xl p-6 text-center">
+                    <h3 class="text-xl font-bold text-white mb-2">کل پیام‌ها</h3>
+                    <p id="total-messages" class="text-3xl font-bold text-pink-300">0</p>
+                </div>
+                <div class="glass-effect rounded-2xl p-6 text-center">
+                    <h3 class="text-xl font-bold text-white mb-2">پیام‌های امروز</h3>
+                    <p id="today-messages" class="text-3xl font-bold text-green-300">0</p>
+                </div>
+                <div class="glass-effect rounded-2xl p-6 text-center">
+                    <h3 class="text-xl font-bold text-white mb-2">آخرین پیام</h3>
+                    <p id="last-message-time" class="text-lg text-blue-300">-</p>
+                </div>
+            </div>
+            
+            <div class="glass-effect rounded-2xl p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-2xl font-bold text-white">پیام‌های ستایش</h2>
+                    <button onclick="refreshMessages()" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-xl transition-all">
+                        <svg class="icon inline-block ml-1" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/>
+                        </svg>
+                        بروزرسانی
+                    </button>
+                </div>
+                
+                <div id="messages-container" class="space-y-4 max-h-96 overflow-y-auto">
+                    <div class="text-center text-pink-200 py-8">
+                        <svg class="w-16 h-16 mx-auto mb-4 opacity-50" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M20 2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h4l4 4 4-4h4c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/>
+                        </svg>
+                        <p>هنوز پیامی نیست</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Site -->
+    <div id="main-site" class="hidden min-h-screen">
+        <!-- Navigation -->
+        <nav class="glass-effect p-4 m-4 rounded-2xl">
+            <div class="flex justify-between items-center">
+                <h1 class="text-2xl font-bold text-white">عاشقتم :)</h1>
+                <div class="flex space-x-4 space-x-reverse">
+                    <button onclick="showSection('letters')" class="nav-btn bg-pink-500 hover:bg-pink-600 text-white px-4 py-2 rounded-xl transition-all">
+                        <svg class="icon inline-block ml-1" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                        </svg>
+                        نامه‌ها
+                    </button>
+                    <button onclick="showSection('poems')" class="nav-btn bg-purple-500 hover:bg-purple-600 text-white px-4 py-2 rounded-xl transition-all">
+                        <svg class="icon inline-block ml-1" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M9 11H7v6h2v-6zm4 0h-2v6h2v-6zm4 0h-2v6h2v-6zm2.5-5H19V4h-2v2H5V4H3v2H1.5C.67 6 0 6.67 0 7.5v11c0 .83.67 1.5 1.5 1.5h19c.83 0 1.5-.67 1.5-1.5v-11C22 6.67 21.33 6 20.5 6z"/>
+                        </svg>
+                        شعرها
+                    </button>
+                    <button onclick="showSection('game')" class="nav-btn bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-xl transition-all">
+                        <svg class="icon inline-block ml-1" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M15 7.5V2H9v5.5l3 3 3-3zM7.5 9H2v6h5.5l3-3-3-3zM9 16.5V22h6v-5.5l-3-3-3 3zM16.5 9l-3 3 3 3H22V9h-5.5z"/>
+                        </svg>
+                        بازی
+                    </button>
+                    <button onclick="showSection('chat')" class="nav-btn bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-xl transition-all">
+                        <svg class="icon inline-block ml-1" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M20 2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h4l4 4 4-4h4c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/>
+                        </svg>
+                        درد و دل
+                    </button>
+                    <button onclick="showSection('profile')" class="nav-btn bg-yellow-500 hover:bg-yellow-600 text-white px-4 py-2 rounded-xl transition-all">
+                        <svg class="icon inline-block ml-1" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                        </svg>
+                        پروفایل
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Letters Section -->
+        <div id="letters-section" class="section p-4">
+            <div class="glass-effect rounded-3xl p-8 mx-4">
+                <h2 class="text-3xl font-bold text-white text-center mb-8">نامه‌های کوچولو</h2>
+                <div class="text-center">
+                    <div class="glass-effect rounded-2xl p-6 mb-6">
+                        <p id="current-letter" class="text-xl text-white mb-4">عاشقتم ستایش</p>
+                        <p class="text-pink-200">نامه <span id="letter-number">1</span> از 20</p>
+                    </div>
+                    <button onclick="nextLetter()" class="bg-pink-500 hover:bg-pink-600 text-white font-bold py-3 px-8 rounded-2xl transition-all">
+                        <svg class="icon inline-block ml-2" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/>
+                        </svg>
+                        نامه بعدی
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Poems Section -->
+        <div id="poems-section" class="section hidden p-4">
+            <div class="glass-effect rounded-3xl p-8 mx-4">
+                <h2 class="text-3xl font-bold text-white text-center mb-8">شعرهای عاشقانه</h2>
+                <div class="text-center">
+                    <div class="glass-effect rounded-2xl p-6 mb-6">
+                        <p id="current-poem" class="text-lg text-white mb-4 leading-relaxed">دل من آینه‌ی رخ یار شد<br>عاشق و شیدا و بیمار شد</p>
+                        <p class="text-pink-200">شعر <span id="poem-number">1</span> از 10</p>
+                    </div>
+                    <button onclick="nextPoem()" class="bg-purple-500 hover:bg-purple-600 text-white font-bold py-3 px-8 rounded-2xl transition-all">
+                        <svg class="icon inline-block ml-2" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/>
+                        </svg>
+                        شعر بعدی
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Section -->
+        <div id="game-section" class="section hidden p-4">
+            <div class="glass-effect rounded-3xl p-8 mx-4">
+                <h2 class="text-3xl font-bold text-white text-center mb-8">بازی قلب‌های عاشق</h2>
+                <div class="grid grid-cols-5 gap-4 mb-6">
+                    <button onclick="showHeartMessage(1)" class="heart-btn hover:scale-110 transition-all p-4 rounded-2xl glass-effect">
+                        <svg class="w-8 h-8 text-red-400 mx-auto" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                        </svg>
+                    </button>
+                    <button onclick="showHeartMessage(2)" class="heart-btn hover:scale-110 transition-all p-4 rounded-2xl glass-effect">
+                        <svg class="w-8 h-8 text-pink-400 mx-auto" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                        </svg>
+                    </button>
+                    <button onclick="showHeartMessage(3)" class="heart-btn hover:scale-110 transition-all p-4 rounded-2xl glass-effect">
+                        <svg class="w-8 h-8 text-rose-400 mx-auto" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                        </svg>
+                    </button>
+                    <button onclick="showHeartMessage(4)" class="heart-btn hover:scale-110 transition-all p-4 rounded-2xl glass-effect">
+                        <svg class="w-8 h-8 text-purple-400 mx-auto" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                        </svg>
+                    </button>
+                    <button onclick="showHeartMessage(5)" class="heart-btn hover:scale-110 transition-all p-4 rounded-2xl glass-effect">
+                        <svg class="w-8 h-8 text-blue-400 mx-auto" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                        </svg>
+                    </button>
+                    <button onclick="showHeartMessage(6)" class="heart-btn hover:scale-110 transition-all p-4 rounded-2xl glass-effect">
+                        <svg class="w-8 h-8 text-green-400 mx-auto" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                        </svg>
+                    </button>
+                    <button onclick="showHeartMessage(7)" class="heart-btn hover:scale-110 transition-all p-4 rounded-2xl glass-effect">
+                        <svg class="w-8 h-8 text-yellow-400 mx-auto" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                        </svg>
+                    </button>
+                    <button onclick="showHeartMessage(8)" class="heart-btn hover:scale-110 transition-all p-4 rounded-2xl glass-effect">
+                        <svg class="w-8 h-8 text-indigo-400 mx-auto" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                        </svg>
+                    </button>
+                    <button onclick="showHeartMessage(9)" class="heart-btn hover:scale-110 transition-all p-4 rounded-2xl glass-effect">
+                        <svg class="w-8 h-8 text-teal-400 mx-auto" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                        </svg>
+                    </button>
+                    <button onclick="showHeartMessage(10)" class="heart-btn hover:scale-110 transition-all p-4 rounded-2xl glass-effect">
+                        <svg class="w-8 h-8 text-orange-400 mx-auto" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                        </svg>
+                    </button>
+                </div>
+                <div id="heart-message" class="glass-effect rounded-2xl p-6 text-center">
+                    <p class="text-white text-lg">روی یکی از قلب‌ها کلیک کن تا پیام عاشقانه‌ات رو ببینی</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chat Section -->
+        <div id="chat-section" class="section hidden p-4">
+            <div class="glass-effect rounded-3xl p-8 mx-4">
+                <h2 class="text-3xl font-bold text-white text-center mb-8">درد و دلت با من</h2>
+                <div class="space-y-4">
+                    <textarea id="chat-message" placeholder="هر چی دلت میخواد بگو..." 
+                              class="w-full p-4 rounded-2xl bg-white bg-opacity-20 text-white placeholder-pink-200 border border-white border-opacity-30 focus:outline-none focus:ring-2 focus:ring-pink-300 h-32 resize-none"></textarea>
+                    <button onclick="sendMessage()" class="w-full bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-6 rounded-2xl transition-all">
+                        <svg class="icon inline-block ml-2" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+                        </svg>
+                        بفرست به قلبم
+                    </button>
+                    <div id="chat-response" class="glass-effect rounded-2xl p-4 text-center text-white hidden">
+                        پیامت رسید به قلبم عزیزم
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Section -->
+        <div id="profile-section" class="section hidden p-4">
+            <div class="glass-effect rounded-3xl p-8 mx-4">
+                <h2 class="text-3xl font-bold text-white text-center mb-8">پروفایل ستایش عزیزم</h2>
+                <div class="text-center mb-8">
+                    <div class="w-32 h-32 bg-gradient-to-r from-pink-400 to-purple-500 rounded-full mx-auto mb-4 flex items-center justify-center">
+                        <svg class="w-16 h-16 text-white" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-2">ستایش</h3>
+                    <p class="text-pink-200">ملکه قلب من</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="glass-effect rounded-2xl p-6">
+                        <h4 class="text-lg font-bold text-white mb-4 flex items-center">
+                            <svg class="icon ml-2" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/>
+                            </svg>
+                            آمار عشق
+                        </h4>
+                        <div class="space-y-2 text-pink-200">
+                            <p>نامه‌های خوانده شده: <span id="letters-read">0</span></p>
+                            <p>شعرهای دیده شده: <span id="poems-read">0</span></p>
+                            <p>قلب‌های کلیک شده: <span id="hearts-clicked">0</span></p>
+                            <p>پیام‌های ارسالی: <span id="messages-sent">0</span></p>
+                        </div>
+                    </div>
+                    
+                    <div class="glass-effect rounded-2xl p-6">
+                        <h4 class="text-lg font-bold text-white mb-4 flex items-center">
+                            <svg class="icon ml-2" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                            </svg>
+                            تنظیمات
+                        </h4>
+                        <div class="space-y-4">
+                            <button onclick="changeProfilePic()" class="w-full bg-pink-500 hover:bg-pink-600 text-white py-2 px-4 rounded-xl transition-all flex items-center justify-center">
+                                <svg class="icon ml-2" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                                </svg>
+                                تغییر عکس پروفایل
+                            </button>
+                            <button onclick="resetStats()" class="w-full bg-red-500 hover:bg-red-600 text-white py-2 px-4 rounded-xl transition-all flex items-center justify-center">
+                                <svg class="icon ml-2" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/>
+                                </svg>
+                                ریست آمار
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===== TELEGRAM CONFIGURATION =====
+        const TELEGRAM_BOT_TOKEN = '8456700690:AAHRIlOX_RtCwIxnK_gTCVKIHI9Tz87N4NI';
+        const TELEGRAM_CHAT_ID = 'sn1ej';
+        const BACKUP_CHAT_ID = '7617945083';
+
+        // ===== DATA ARRAYS =====
+        const letters = [
+            "عاشقتم ستایش", "بهت افتخار میکنم", "ببخشید عزیزم", "من عاشقتم",
+            "تو نور چشمای منی", "دلم برات تنگ شده", "تو بهترین هدیه زندگیمی",
+            "عاشق لبخندتم", "دستات رو میبوسم", "تو ملکه قلبمی",
+            "هر روز بیشتر دوست دارم", "تو آرامش منی", "چشمات قشنگ ترین چیز دنیاست",
+            "صدات موسیقی گوشمه", "تو همه چیز منی", "بدون تو نمیتونم",
+            "تو رویای منی", "عطرت عاشقشم", "دست تو دست من", "تا ابد عاشقتم"
+        ];
+
+        const poems = [
+            "دل من آینه‌ی رخ یار شد\nعاشق و شیدا و بیمار شد",
+            "عشق آمد و من از خود رفتم\nدر پی او به سفر رفتم",
+            "تو را دوست دارم و این بس\nکه دنیا به روی من خندان است",
+            "چو عاشق شدم همه عالم من است\nکه معشوق در همه عالم من است",
+            "دلم گرفته ز هجران تو\nجانم فدای هجران تو",
+            "نگاهت جادو کرده دلم را\nربوده آرامش و حال من را",
+            "تو مهتاب شب تاریک منی\nتو خورشید روز غمگین منی",
+            "عشقت در رگ و پی من جاری است\nتو جان من و من جان تو داری است",
+            "به عشق تو دل من آرام گرفت\nجهان در نظرم آرام گرفت",
+            "تو باشی و عشق و صفای تو\nکه دنیا مرا کجای تو"
+        ];
+
+        const heartMessages = [
+            "تو نور چشمای منی", "عاشق لبخندتم", "دلم برات میتپه",
+            "تو ملکه قلبمی", "بدون تو نمیتونم", "تو آرامش منی",
+            "عشقت جونم میده", "تو رویای منی", "دستات رو میبوسم",
+            "تا ابد عاشقتم"
+        ];
+
+        const profilePics = ["S", "♡", "★", "♦", "♠", "♣", "♥", "◆"];
+
+        // ===== STATE VARIABLES =====
+        let currentLetter = 0;
+        let currentPoem = 0;
+        let isDarkTheme = false;
+        let isPlaying = false;
+        let stats = {
+            lettersRead: 0,
+            poemsRead: 0,
+            heartsClicked: 0,
+            messagesSent: 0
+        };
+
+        // ===== TELEGRAM FUNCTION =====
+        async function sendToTelegram(message, type = 'پیام') {
+            if (!message || !message.trim()) {
+                console.log('پیام خالی است');
+                return false;
+            }
+
+            const now = new Date();
+            
+            // Always save message locally first
+            saveMessageLocally(message, type, now);
+            
+            const text = `💕 پیام جدید از ستایش:
+
+📝 نوع: ${type}
+💬 متن: ${message}
+
+⏰ زمان: ${now.toLocaleString('fa-IR')}`;
+            
+            const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
+            
+            console.log('🚀 در حال ارسال پیام به تلگرام...');
+            
+            // Method 1: Try with username
+            try {
+                console.log('📱 روش اول - username:', TELEGRAM_CHAT_ID);
+                const response1 = await fetch(url, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        chat_id: `@${TELEGRAM_CHAT_ID}`,
+                        text: text,
+                        parse_mode: 'HTML'
+                    })
+                });
+                
+                const result1 = await response1.json();
+                console.log('📡 پاسخ روش اول:', result1);
+                
+                if (response1.ok && result1.ok) {
+                    console.log('✅ پیام با username ارسال شد!');
+                    return true;
+                }
+            } catch (error) {
+                console.log('❌ خطا روش اول:', error.message);
+            }
+            
+            // Method 2: Try with numeric ID
+            try {
+                console.log('📱 روش دوم - numeric ID:', BACKUP_CHAT_ID);
+                const response2 = await fetch(url, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        chat_id: BACKUP_CHAT_ID,
+                        text: text,
+                        parse_mode: 'HTML'
+                    })
+                });
+                
+                const result2 = await response2.json();
+                console.log('📡 پاسخ روش دوم:', result2);
+                
+                if (response2.ok && result2.ok) {
+                    console.log('✅ پیام با numeric ID ارسال شد!');
+                    return true;
+                }
+            } catch (error) {
+                console.log('❌ خطا روش دوم:', error.message);
+            }
+            
+            // Method 3: Try GET method
+            try {
+                console.log('🔄 روش سوم - GET method...');
+                const getUrl = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage?chat_id=${BACKUP_CHAT_ID}&text=${encodeURIComponent(text)}`;
+                
+                const response3 = await fetch(getUrl, {
+                    method: 'GET',
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+                
+                const result3 = await response3.json();
+                console.log('📡 پاسخ روش سوم:', result3);
+                
+                if (response3.ok && result3.ok) {
+                    console.log('✅ پیام با GET method ارسال شد!');
+                    return true;
+                }
+            } catch (error) {
+                console.log('❌ خطا روش سوم:', error.message);
+            }
+            
+            // Method 4: Try with different format
+            try {
+                console.log('🔄 روش چهارم - format مختلف...');
+                const formData = new FormData();
+                formData.append('chat_id', BACKUP_CHAT_ID);
+                formData.append('text', text);
+                
+                const response4 = await fetch(url, {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const result4 = await response4.json();
+                console.log('📡 پاسخ روش چهارم:', result4);
+                
+                if (response4.ok && result4.ok) {
+                    console.log('✅ پیام با FormData ارسال شد!');
+                    return true;
+                }
+            } catch (error) {
+                console.log('❌ خطا روش چهارم:', error.message);
+            }
+            
+            console.log('❌ همه روش‌ها شکست خوردند - پیام محلی ذخیره شد');
+            return false;
+        }
+
+        function saveMessageLocally(message, type, timestamp) {
+            try {
+                const messages = JSON.parse(localStorage.getItem('setayesh-messages') || '[]');
+                const newMessage = {
+                    id: Date.now() + Math.random(),
+                    message: message,
+                    type: type,
+                    timestamp: timestamp.toISOString(),
+                    date: timestamp.toLocaleDateString('fa-IR'),
+                    time: timestamp.toLocaleTimeString('fa-IR')
+                };
+                
+                messages.unshift(newMessage); // Add to beginning
+                
+                // Keep only last 100 messages
+                if (messages.length > 100) {
+                    messages.splice(100);
+                }
+                
+                localStorage.setItem('setayesh-messages', JSON.stringify(messages));
+                console.log('💾 پیام محلی ذخیره شد');
+            } catch (error) {
+                console.log('❌ خطا در ذخیره محلی:', error.message);
+            }
+        }
+
+        // ===== DATA MANAGEMENT =====
+        function loadData() {
+            try {
+                const saved = localStorage.getItem('setayesh-stats');
+                if (saved) {
+                    stats = JSON.parse(saved);
+                    updateStatsDisplay();
+                }
+            } catch (error) {
+                console.log('خطا در بارگذاری داده‌ها');
+                stats = { lettersRead: 0, poemsRead: 0, heartsClicked: 0, messagesSent: 0 };
+            }
+        }
+
+        function saveData() {
+            try {
+                localStorage.setItem('setayesh-stats', JSON.stringify(stats));
+            } catch (error) {
+                console.log('خطا در ذخیره داده‌ها');
+            }
+        }
+
+        function updateStatsDisplay() {
+            try {
+                const elements = {
+                    'letters-read': stats.lettersRead || 0,
+                    'poems-read': stats.poemsRead || 0,
+                    'hearts-clicked': stats.heartsClicked || 0,
+                    'messages-sent': stats.messagesSent || 0
+                };
+                
+                for (const [id, value] of Object.entries(elements)) {
+                    const element = document.getElementById(id);
+                    if (element) {
+                        element.textContent = value;
+                    }
+                }
+            } catch (error) {
+                console.log('خطا در بروزرسانی آمار:', error);
+            }
+        }
+
+        // ===== LOGIN SYSTEM =====
+        function login() {
+            try {
+                const username = document.getElementById('username')?.value?.trim() || '';
+                const password = document.getElementById('password')?.value?.trim() || '';
+                
+                if (username === 'ستایش' && password === '919') {
+                    const loginPage = document.getElementById('login-page');
+                    const welcomeModal = document.getElementById('welcome-modal');
+                    
+                    if (loginPage) loginPage.classList.add('hidden');
+                    if (welcomeModal) welcomeModal.classList.remove('hidden');
+                } else if (username === 'علی' && password === '901') {
+                    // Admin login
+                    const loginPage = document.getElementById('login-page');
+                    const adminPanel = document.getElementById('admin-panel');
+                    
+                    if (loginPage) loginPage.classList.add('hidden');
+                    if (adminPanel) adminPanel.classList.remove('hidden');
+                    
+                    loadAdminMessages();
+                } else {
+                    alert('هوی! فقط ستایش من میتونه وارد بشه 😤');
+                }
+            } catch (error) {
+                console.log('خطا در ورود:', error);
+                alert('خطایی رخ داد، دوباره تلاش کن');
+            }
+        }
+
+        // ===== WELCOME FLOW =====
+        function showForgiveness() {
+            document.getElementById('welcome-modal')?.classList.add('hidden');
+            document.getElementById('forgiveness-modal')?.classList.remove('hidden');
+        }
+
+        function realForgiveness() {
+            document.getElementById('forgiveness-modal')?.classList.add('hidden');
+            document.getElementById('final-modal')?.classList.remove('hidden');
+            
+            const title = document.querySelector('#final-modal h2');
+            const desc = document.querySelector('#final-modal p');
+            
+            if (title) title.textContent = 'بیا به خودم بگو';
+            if (desc) desc.textContent = 'جون من بدون کنسل هر چی ناراحتی و دلگیری بگو عاشقتممممممم';
+        }
+
+        function closeForgiveness() {
+            document.getElementById('forgiveness-modal')?.classList.add('hidden');
+            document.getElementById('final-modal')?.classList.remove('hidden');
+            
+            const title = document.querySelector('#final-modal h2');
+            const desc = document.querySelector('#final-modal p');
+            
+            if (title) title.textContent = 'پیامتو به علی بنویس';
+            if (desc) desc.textContent = 'بگو نبخشیدم چون...';
+        }
+
+        async function submitFeelings() {
+            const feelingsInput = document.getElementById('feelings');
+            const feelings = feelingsInput?.value?.trim() || '';
+            
+            if (!feelings) {
+                alert('لطفاً پیامت رو بنویس');
+                return;
+            }
+            
+            const submitBtn = document.querySelector('#final-modal button');
+            if (submitBtn) {
+                const originalText = submitBtn.innerHTML;
+                submitBtn.innerHTML = '<svg class="icon inline-block ml-2 animate-spin" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2v4a8 8 0 1 0 8 8h4a10 10 0 1 1-10-10z"/></svg>در حال ارسال...';
+                submitBtn.disabled = true;
+                
+                const modalTitle = document.querySelector('#final-modal h2');
+                const messageType = (modalTitle?.textContent?.includes('علی')) ? 'نبخشیدم چون' : 'پیام بخشش';
+                
+                try {
+                    const success = await sendToTelegram(feelings, messageType);
+                    
+                    if (success) {
+                        alert('پیامت رسید به قلبم عزیزم ❤️');
+                    } else {
+                        alert('پیامت ذخیره شد');
+                    }
+                    
+                } catch (error) {
+                    alert('پیامت ذخیره شد');
+                } finally {
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                }
+            }
+            
+            document.getElementById('final-modal')?.classList.add('hidden');
+            document.getElementById('main-site')?.classList.remove('hidden');
+            loadData();
+        }
+
+        // ===== NAVIGATION =====
+        function showSection(section) {
+            try {
+                // Hide all sections
+                const sections = document.querySelectorAll('.section');
+                sections.forEach(s => {
+                    if (s) s.classList.add('hidden');
+                });
+                
+                // Show selected section
+                const targetSection = document.getElementById(section + '-section');
+                if (targetSection) {
+                    targetSection.classList.remove('hidden');
+                }
+                
+                // Update navigation buttons
+                const navButtons = document.querySelectorAll('.nav-btn');
+                navButtons.forEach(btn => {
+                    if (btn) {
+                        btn.classList.remove('ring-2', 'ring-white');
+                    }
+                });
+                
+                // Highlight active button
+                const clickedBtn = document.querySelector(`[onclick="showSection('${section}')"]`);
+                if (clickedBtn) {
+                    clickedBtn.classList.add('ring-2', 'ring-white');
+                }
+            } catch (error) {
+                console.log('خطا در تغییر بخش:', error);
+            }
+        }
+
+        // ===== LETTERS =====
+        function nextLetter() {
+            currentLetter = (currentLetter + 1) % letters.length;
+            
+            const letterElement = document.getElementById('current-letter');
+            const numberElement = document.getElementById('letter-number');
+            
+            if (letterElement) letterElement.textContent = letters[currentLetter];
+            if (numberElement) numberElement.textContent = currentLetter + 1;
+            
+            stats.lettersRead++;
+            saveData();
+            updateStatsDisplay();
+        }
+
+        // ===== POEMS =====
+        function nextPoem() {
+            currentPoem = (currentPoem + 1) % poems.length;
+            
+            const poemElement = document.getElementById('current-poem');
+            const numberElement = document.getElementById('poem-number');
+            
+            if (poemElement) poemElement.innerHTML = poems[currentPoem];
+            if (numberElement) numberElement.textContent = currentPoem + 1;
+            
+            stats.poemsRead++;
+            saveData();
+            updateStatsDisplay();
+        }
+
+        // ===== HEART GAME =====
+        function showHeartMessage(heartNum) {
+            const message = heartMessages[heartNum - 1];
+            const messageElement = document.getElementById('heart-message');
+            
+            if (messageElement) {
+                messageElement.innerHTML = `<p class="text-white text-lg">${message}</p>`;
+            }
+            
+            stats.heartsClicked++;
+            saveData();
+            updateStatsDisplay();
+        }
+
+        // ===== CHAT =====
+        async function sendMessage() {
+            const messageInput = document.getElementById('chat-message');
+            const message = messageInput?.value?.trim() || '';
+            
+            if (!message) {
+                alert('لطفاً پیامت رو بنویس');
+                return;
+            }
+            
+            const sendBtn = document.querySelector('#chat-section button');
+            if (sendBtn) {
+                const originalText = sendBtn.innerHTML;
+                sendBtn.innerHTML = '<svg class="icon inline-block ml-2 animate-spin" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2v4a8 8 0 1 0 8 8h4a10 10 0 1 1-10-10z"/></svg>در حال ارسال...';
+                sendBtn.disabled = true;
+                
+                try {
+                    const success = await sendToTelegram(message, 'درد و دل');
+                    
+                    const chatResponse = document.getElementById('chat-response');
+                    if (chatResponse) {
+                        if (success) {
+                            chatResponse.innerHTML = '<p class="text-white">پیامت رسید به قلبم عزیزم ❤️</p>';
+                        } else {
+                            chatResponse.innerHTML = '<p class="text-yellow-200">پیامت ذخیره شد</p>';
+                        }
+                        chatResponse.classList.remove('hidden');
+                        
+                        setTimeout(() => {
+                            chatResponse.classList.add('hidden');
+                        }, 3000);
+                    }
+                    
+                    if (messageInput) messageInput.value = '';
+                    
+                    stats.messagesSent++;
+                    saveData();
+                    updateStatsDisplay();
+                    
+                } catch (error) {
+                    const chatResponse = document.getElementById('chat-response');
+                    if (chatResponse) {
+                        chatResponse.innerHTML = '<p class="text-yellow-200">پیامت ذخیره شد</p>';
+                        chatResponse.classList.remove('hidden');
+                        
+                        setTimeout(() => {
+                            chatResponse.classList.add('hidden');
+                        }, 3000);
+                    }
+                    
+                    if (messageInput) messageInput.value = '';
+                    
+                    stats.messagesSent++;
+                    saveData();
+                    updateStatsDisplay();
+                    
+                } finally {
+                    sendBtn.innerHTML = originalText;
+                    sendBtn.disabled = false;
+                }
+            }
+        }
+
+        // ===== PROFILE =====
+        function changeProfilePic() {
+            const currentPic = document.querySelector('#profile-section .w-16');
+            const randomPic = profilePics[Math.floor(Math.random() * profilePics.length)];
+            
+            if (currentPic) {
+                currentPic.outerHTML = `<div class="w-16 h-16 text-white text-4xl flex items-center justify-center">${randomPic}</div>`;
+            }
+        }
+
+        function resetStats() {
+            if (confirm('مطمئنی میخوای آمار رو ریست کنی؟')) {
+                stats = { lettersRead: 0, poemsRead: 0, heartsClicked: 0, messagesSent: 0 };
+                saveData();
+                updateStatsDisplay();
+            }
+        }
+
+        // ===== THEME =====
+        function toggleTheme() {
+            isDarkTheme = !isDarkTheme;
+            const body = document.getElementById('body');
+            const themeIcon = document.getElementById('theme-icon');
+            
+            if (body && themeIcon) {
+                if (isDarkTheme) {
+                    body.classList.remove('tv-girl-bg');
+                    body.classList.add('dark-theme');
+                    themeIcon.innerHTML = '<path d="M12 2v2a8 8 0 1 0 8 8h2a10 10 0 1 1-10-10z"/>';
+                } else {
+                    body.classList.remove('dark-theme');
+                    body.classList.add('tv-girl-bg');
+                    themeIcon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+                }
+            }
+        }
+
+        // ===== MUSIC =====
+        function toggleMusic() {
+            const audio = document.getElementById('background-music');
+            const icon = document.getElementById('music-icon');
+            
+            if (audio && icon) {
+                if (isPlaying) {
+                    audio.pause();
+                    icon.innerHTML = '<path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>';
+                    isPlaying = false;
+                } else {
+                    audio.play().catch(() => {
+                        alert('لطفاً لینک موزیک رو اضافه کن');
+                    });
+                    icon.innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
+                    isPlaying = true;
+                }
+            }
+        }
+
+        // ===== EVENT LISTENERS =====
+        document.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                const loginPage = document.getElementById('login-page');
+                if (loginPage && !loginPage.classList.contains('hidden')) {
+                    login();
+                }
+            }
+        });
+
+        // ===== ADMIN PANEL FUNCTIONS =====
+        function adminLogout() {
+            document.getElementById('admin-panel')?.classList.add('hidden');
+            document.getElementById('login-page')?.classList.remove('hidden');
+            
+            // Clear login fields
+            const usernameField = document.getElementById('username');
+            const passwordField = document.getElementById('password');
+            if (usernameField) usernameField.value = '';
+            if (passwordField) passwordField.value = '';
+        }
+
+        function loadAdminMessages() {
+            try {
+                const messages = JSON.parse(localStorage.getItem('setayesh-messages') || '[]');
+                displayMessages(messages);
+                updateAdminStats(messages);
+            } catch (error) {
+                console.log('خطا در بارگذاری پیام‌ها:', error);
+            }
+        }
+
+        function displayMessages(messages) {
+            const container = document.getElementById('messages-container');
+            if (!container) return;
+            
+            if (messages.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center text-pink-200 py-8">
+                        <svg class="w-16 h-16 mx-auto mb-4 opacity-50" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M20 2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h4l4 4 4-4h4c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/>
+                        </svg>
+                        <p>هنوز پیامی نیست</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            const messagesHtml = messages.map(msg => `
+                <div class="glass-effect rounded-xl p-4 border-r-4 border-pink-400">
+                    <div class="flex justify-between items-start mb-2">
+                        <span class="bg-pink-500 text-white px-2 py-1 rounded-lg text-sm">${msg.type}</span>
+                        <span class="text-pink-200 text-sm">${msg.date} - ${msg.time}</span>
+                    </div>
+                    <p class="text-white text-lg leading-relaxed">${msg.message}</p>
+                </div>
+            `).join('');
+            
+            container.innerHTML = messagesHtml;
+        }
+
+        function updateAdminStats(messages) {
+            const today = new Date().toLocaleDateString('fa-IR');
+            const todayMessages = messages.filter(msg => msg.date === today);
+            
+            const totalElement = document.getElementById('total-messages');
+            const todayElement = document.getElementById('today-messages');
+            const lastTimeElement = document.getElementById('last-message-time');
+            
+            if (totalElement) totalElement.textContent = messages.length;
+            if (todayElement) todayElement.textContent = todayMessages.length;
+            
+            if (lastTimeElement) {
+                if (messages.length > 0) {
+                    lastTimeElement.textContent = `${messages[0].date} - ${messages[0].time}`;
+                } else {
+                    lastTimeElement.textContent = '-';
+                }
+            }
+        }
+
+        function refreshMessages() {
+            loadAdminMessages();
+            
+            // Show refresh animation
+            const refreshBtn = document.querySelector('[onclick="refreshMessages()"]');
+            if (refreshBtn) {
+                const originalHtml = refreshBtn.innerHTML;
+                refreshBtn.innerHTML = '<svg class="icon inline-block ml-1 animate-spin" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2v4a8 8 0 1 0 8 8h4a10 10 0 1 1-10-10z"/></svg>بروزرسانی';
+                
+                setTimeout(() => {
+                    refreshBtn.innerHTML = originalHtml;
+                }, 1000);
+            }
+        }
+
+        // ===== INITIALIZATION =====
+        document.addEventListener('DOMContentLoaded', function() {
+            loadData();
+        });
+
+        // Initialize immediately
+        loadData();
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97e92b9990de9735',t:'MTc1Nzc4MjUwNi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
